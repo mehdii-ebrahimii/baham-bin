@@ -26,7 +26,7 @@ reachable only over a private path (Tailscale or the local network). No VPS, no 
 
 ## Download & Install (v1.0.0)
 
-Grab the installer for your OS from the **[Releases page](https://github.com/mahdi-ebrahimi-per/baham-bin/releases/latest)**.
+Grab the installer for your OS from the **[Releases page](https://github.com/mehdii-ebrahimii/baham-bin/releases/latest)**.
 
 > **Runtime requirement — libmpv.** The app loads libmpv dynamically at runtime and does not bundle it.
 > Install it once per platform (see below) before playing videos.
