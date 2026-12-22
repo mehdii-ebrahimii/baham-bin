@@ -203,7 +203,3 @@ scripts/          ابزارهای کمکی (libmpv، نصب Tailscale)
 design-system/    سیستم طراحی بصری
 ```
 .
-
-## مجوز
-
-[MIT](LICENSE)
