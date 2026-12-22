@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/cinema-core",
+  "crates/cinema-media",
+  "crates/cinema-net",
+  "crates/cinema-store",
+  "src-tauri",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+authors = ["Baham Bin"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "process", "signal", "fs", "io-util"] }
+tracing = "0.1"
+rand = "0.8"
+blake3 = "1"
+base64 = "0.22"
+parking_lot = "0.12"
+futures-util = "0.3"
+
+# Keep debug builds lean and fast on disk-constrained machines.
+[profile.dev]
+debug = 0
+incremental = true
+
+[profile.dev.package."*"]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 8
+strip = "symbols"

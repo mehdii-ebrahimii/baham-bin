@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ubuntu-22.04
+            args: --bundles deb,rpm,appimage
+            rust-targets: ''
+          - platform: windows-latest
+            args: --bundles nsis,msi
+            rust-targets: ''
+          - platform: macos-latest
+            args: --target universal-apple-darwin --bundles app,dmg
+            rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust-targets }}
+      - uses: swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.platform }}-${{ matrix.rust-targets }}
+      - name: Install Linux dependencies
+        if: startsWith(matrix.platform, 'ubuntu')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+            librsvg2-dev patchelf rpm
+      - run: npm ci
+      - name: Build and publish release assets
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'Baham Bin ${{ github.ref_name }}'
+          releaseBody: |
+            ## Baham Bin ${{ github.ref_name }} — Private Shared Cinema / هم‌بین
+
+            Desktop video player with serverless watch-together sync (Tailscale / LAN / offline manual sync), session chat and reactions.
+
+            **Runtime requirement:** install **libmpv** for your OS (the installers do not bundle it).
+            - **Linux:** `.deb`, `.rpm`, `.AppImage` — `sudo apt install libmpv2` (or `mpv-libs` on Fedora). Wayland runs through XWayland.
+            - **Windows:** `*-setup.exe` / `.msi` — put `libmpv-2.dll` next to the installed exe or on `PATH` (or set `CINEMA_LIBMPV_PATH`).
+            - **macOS:** universal `.dmg` — `brew install mpv`; the build is unsigned, so right-click → Open on first launch (or `xattr -dr com.apple.quarantine "/Applications/Baham Bin.app"`).
+
+            Full instructions: [README.md](https://github.com/${{ github.repository }}#download--install-v100) · [فارسی](https://github.com/${{ github.repository }}/blob/main/README.fa.md#دانلود-و-نصب-نسخهٔ-100)
+
+            **Note:** Linux is the platform verified for native video surface, subtitles, overlay, host/guest and chat; Windows/macOS packages are built from the same source and their native surface paths still need real-hardware testing.
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}

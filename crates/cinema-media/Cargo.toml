@@ -1,0 +1,20 @@
+[package]
+name = "cinema-media"
+description = "Media engine: libmpv dynamic adapter, source resolver, fingerprinting, buffer management."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cinema-core = { path = "../cinema-core" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+blake3.workspace = true
+libloading = "0.8"
+tokio.workspace = true
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }

@@ -1,0 +1,23 @@
+[package]
+name = "cinema-net"
+description = "Private networking: embedded WebSocket sync server, client, Tailscale CLI manager, LAN binding."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cinema-core = { path = "../cinema-core" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+rand.workspace = true
+parking_lot.workspace = true
+futures-util.workspace = true
+tokio.workspace = true
+axum = { version = "0.8", default-features = false, features = ["ws", "http1", "tokio"] }
+tokio-tungstenite = "0.28"
+if-addrs = "0.13"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time"] }

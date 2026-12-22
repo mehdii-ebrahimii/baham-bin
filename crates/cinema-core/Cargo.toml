@@ -1,0 +1,16 @@
+[package]
+name = "cinema-core"
+description = "UI-free, network-free core: protocol, sync engine, clock manager, state machines, manual sync, security primitives."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+rand.workspace = true
+blake3.workspace = true
+base64.workspace = true
+
+[dev-dependencies]

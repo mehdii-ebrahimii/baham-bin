@@ -1,0 +1,19 @@
+# Dependencies / build output
+node_modules/
+dist/
+target/
+src-tauri/gen/
+
+# Local runtime data
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json

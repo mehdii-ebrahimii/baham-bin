@@ -1,0 +1,51 @@
+[package]
+name = "baham-bin"
+description = "Baham Bin — Private Shared Cinema"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "baham_bin_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# Production builds embed the frontend bundle (`dist/`) instead of loading `devUrl`.
+# Build with: cargo build -p baham-bin --release --features custom-protocol
+default = []
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+cinema-core = { path = "../crates/cinema-core" }
+cinema-media = { path = "../crates/cinema-media" }
+cinema-net = { path = "../crates/cinema-net" }
+cinema-store = { path = "../crates/cinema-store" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-single-instance = "2"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tokio.workspace = true
+parking_lot.workspace = true
+rand.workspace = true
+libc = "0.2"
+blake3.workspace = true
+base64.workspace = true
+# In-app Tailscale installer: HTTPS download with progress (rustls, validation on), SHA-256 from
+# the signed repository index, gzip-compressed package index.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+futures-util.workspace = true
+sha2 = "0.10"
+flate2 = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+gdkx11 = "0.18"
+x11-dl = "2"
