@@ -556,10 +556,24 @@ impl MpvEngine {
             st.paused = req.pause_at_start;
         }
         if opts_str.is_empty() {
-            self.command(&["loadfile", &req.url, "replace"])
-        } else {
-            self.command(&["loadfile", &req.url, "replace", "-1", &opts_str])
+            return self.command(&["loadfile", &req.url, "replace"]);
         }
+        // Modern mpv: `loadfile <url> [<flags> [<index> [<options>]]]`.
+        if let Ok(()) = self.command(&["loadfile", &req.url, "replace", "-1", &opts_str]) {
+            return Ok(());
+        }
+        // mpv < 0.38 (e.g. 0.34 shipped by Ubuntu 22.04): `loadfile <url> [<flags> [<options>]]`
+        // with no playlist index argument.
+        if let Ok(()) = self.command(&["loadfile", &req.url, "replace", &opts_str]) {
+            return Ok(());
+        }
+        // Last resort: apply the per-file options as properties, then load without options.
+        for opt in &opts {
+            if let Some((k, v)) = opt.split_once('=') {
+                let _ = self.set_property_string(k, v);
+            }
+        }
+        self.command(&["loadfile", &req.url, "replace"])
     }
 
     pub fn stop(&self) {
