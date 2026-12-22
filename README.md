@@ -33,22 +33,22 @@ Grab the installer for your OS from the **[Releases page](https://github.com/mah
 
 ### Linux
 
-Assets: `.deb` (Debian/Ubuntu), `.rpm` (Fedora/RHEL), `.AppImage` (any distro).
+Assets: `.deb` (`Baham Bin_1.0.0_amd64.deb`, Debian/Ubuntu), `.rpm` (Fedora/RHEL), `.AppImage` (`Baham Bin_1.0.0_amd64.AppImage`, any distro).
 
 ```bash
 # Ubuntu / Debian
-sudo apt install ./baham-bin_1.0.0_amd64.deb
+sudo apt install "./Baham Bin_1.0.0_amd64.deb"
 sudo apt install libmpv2 ffmpeg        # runtime: libmpv + ffmpeg (for probing/media tests)
 baham-bin
 
 # Fedora / RHEL
-sudo dnf install ./baham-bin-1.0.0-1.x86_64.rpm
+sudo dnf install "./Baham Bin-1.0.0-1.x86_64.rpm"
 sudo dnf install mpv-libs ffmpeg
 
 # AppImage (portable)
-chmod +x Baham.Bin_1.0.0_amd64.AppImage
+chmod +x "Baham Bin_1.0.0_amd64.AppImage"
 sudo apt install libmpv2               # or your distro's libmpv package
-./Baham.Bin_1.0.0_amd64.AppImage
+./"Baham Bin_1.0.0_amd64.AppImage"
 ```
 
 On Wayland the app runs through XWayland automatically (the native video surface needs X11).
@@ -57,7 +57,7 @@ On Ubuntu/Debian you can also install Tailscale from inside the app or with `sud
 
 ### Windows
 
-Assets: `*-setup.exe` (NSIS installer) and `.msi`.
+Assets: `Baham Bin_1.0.0_x64-setup.exe` (NSIS installer) and `.msi`.
 
 1. Run the installer and open **Baham Bin** (WebView2 is built into Windows 10/11; the installer can fetch it if missing).
 2. Install libmpv: download a Windows `mpv` build that ships `libmpv-2.dll` (for example the builds from

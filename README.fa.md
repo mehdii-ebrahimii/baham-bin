@@ -33,22 +33,22 @@
 
 ### لینوکس
 
-فایل‌ها: `.deb` (دبیان/اوبونتو)، `.rpm` (فدورا/RHEL)، `.AppImage` (همهٔ توزیع‌ها).
+فایل‌ها: `.deb` (`Baham Bin_1.0.0_amd64.deb`، دبیان/اوبونتو)، `.rpm` (فدورا/RHEL)، `.AppImage` (`Baham Bin_1.0.0_amd64.AppImage`، همهٔ توزیع‌ها).
 
 ```bash
 # اوبونتو / دبیان
-sudo apt install ./baham-bin_1.0.0_amd64.deb
+sudo apt install "./Baham Bin_1.0.0_amd64.deb"
 sudo apt install libmpv2 ffmpeg        # پیش‌نیاز اجرا: libmpv + ffmpeg
 baham-bin
 
 # فدورا / RHEL
-sudo dnf install ./baham-bin-1.0.0-1.x86_64.rpm
+sudo dnf install "./Baham Bin-1.0.0-1.x86_64.rpm"
 sudo dnf install mpv-libs ffmpeg
 
 # AppImage (قابل حمل)
-chmod +x Baham.Bin_1.0.0_amd64.AppImage
+chmod +x "Baham Bin_1.0.0_amd64.AppImage"
 sudo apt install libmpv2               # یا بستهٔ libmpv توزیع خودتان
-./Baham.Bin_1.0.0_amd64.AppImage
+./"Baham Bin_1.0.0_amd64.AppImage"
 ```
 
 روی Wayland برنامه به‌طور خودکار از طریق XWayland اجرا می‌شود (سطح ویدئوی بومی به X11 نیاز دارد).
@@ -57,7 +57,7 @@ Tailscale اختیاری است: اگر نصب یا متصل نباشد، حال
 
 ### ویندوز
 
-فایل‌ها: `*-setup.exe` (نصب‌کنندهٔ NSIS) و `.msi`.
+فایل‌ها: `Baham Bin_1.0.0_x64-setup.exe` (نصب‌کنندهٔ NSIS) و `.msi`.
 
 1. نصب‌کننده را اجرا کنید و **Baham Bin** را باز کنید (WebView2 در ویندوز ۱۰/۱۱ وجود دارد؛ نصب‌کننده در صورت نبود آن را فراهم می‌کند).
 2. libmpv را نصب کنید: یک بیلد ویندوزی `mpv` که `libmpv-2.dll` دارد دانلود کنید (مثلاً از
