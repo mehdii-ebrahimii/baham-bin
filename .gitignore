@@ -17,3 +17,7 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Local documentation (not published to GitHub)
+docs/
+design-system/

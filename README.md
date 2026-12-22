@@ -91,7 +91,7 @@ window show an **Install Tailscale from the app** button. The wizard shows packa
 verifies the signed Tailscale apt repository (pinned key fingerprint → `gpgv` on `InRelease` → SHA-256 of the package
 index → SHA-256 of the `.deb`), installs via `pkexec` with a fixed root script, and then offers **Sign in to Tailscale**
 which opens `login.tailscale.com` and switches to “Connected” once you finish in the browser.
-See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for details.
+The installer uses the official signed Tailscale package repository with a pinned key fingerprint and verified package hashes.
 
 Manual install (alternative):
 
