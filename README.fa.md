@@ -33,22 +33,22 @@
 
 ### لینوکس
 
-فایل‌ها: `.deb` (`Baham Bin_1.0.0_amd64.deb`، دبیان/اوبونتو)، `.rpm` (فدورا/RHEL)، `.AppImage` (`Baham Bin_1.0.0_amd64.AppImage`، همهٔ توزیع‌ها).
+فایل‌ها: `Baham.Bin_1.0.0_amd64.deb` (دبیان/اوبونتو)، `Baham.Bin-1.0.0-1.x86_64.rpm` (فدورا/RHEL)، `Baham.Bin_1.0.0_amd64.AppImage` (همهٔ توزیع‌ها).
 
 ```bash
 # اوبونتو / دبیان
-sudo apt install "./Baham Bin_1.0.0_amd64.deb"
-sudo apt install libmpv2 ffmpeg        # پیش‌نیاز اجرا: libmpv + ffmpeg
+sudo apt install ./Baham.Bin_1.0.0_amd64.deb
+sudo apt install libmpv2 ffmpeg        # پیش‌نیاز اجرا (در اوبونتو ۲۲٫۰۴ نام بسته libmpv1 است)
 baham-bin
 
 # فدورا / RHEL
-sudo dnf install "./Baham Bin-1.0.0-1.x86_64.rpm"
+sudo dnf install ./Baham.Bin-1.0.0-1.x86_64.rpm
 sudo dnf install mpv-libs ffmpeg
 
 # AppImage (قابل حمل)
-chmod +x "Baham Bin_1.0.0_amd64.AppImage"
-sudo apt install libmpv2               # یا بستهٔ libmpv توزیع خودتان
-./"Baham Bin_1.0.0_amd64.AppImage"
+chmod +x Baham.Bin_1.0.0_amd64.AppImage
+sudo apt install libmpv2               # در اوبونتو ۲۲٫۰۴ libmpv1؛ یا بستهٔ libmpv توزیع خودتان
+./Baham.Bin_1.0.0_amd64.AppImage
 ```
 
 روی Wayland برنامه به‌طور خودکار از طریق XWayland اجرا می‌شود (سطح ویدئوی بومی به X11 نیاز دارد).
@@ -57,7 +57,7 @@ Tailscale اختیاری است: اگر نصب یا متصل نباشد، حال
 
 ### ویندوز
 
-فایل‌ها: `Baham Bin_1.0.0_x64-setup.exe` (نصب‌کنندهٔ NSIS) و `.msi`.
+فایل‌ها: `Baham.Bin_1.0.0_x64-setup.exe` (نصب‌کنندهٔ NSIS) و `Baham.Bin_1.0.0_x64_en-US.msi`.
 
 1. نصب‌کننده را اجرا کنید و **Baham Bin** را باز کنید (WebView2 در ویندوز ۱۰/۱۱ وجود دارد؛ نصب‌کننده در صورت نبود آن را فراهم می‌کند).
 2. libmpv را نصب کنید: یک بیلد ویندوزی `mpv` که `libmpv-2.dll` دارد دانلود کنید (مثلاً از
@@ -68,7 +68,7 @@ Tailscale اختیاری است: اگر نصب یا متصل نباشد، حال
 
 ### مک
 
-فایل: `.dmg` یونیورسال (Apple Silicon + Intel).
+فایل: `Baham.Bin_1.0.0_universal.dmg` یونیورسال (Apple Silicon + Intel).
 
 ```bash
 brew install mpv                 # کتابخانهٔ libmpv (.dylib) را برای برنامه فراهم می‌کند
