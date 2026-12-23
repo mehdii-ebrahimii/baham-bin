@@ -80,6 +80,19 @@ brew install mpv                 # provides libmpv (.dylib) for the app
 3. Start the app; it finds libmpv in Homebrew’s `/opt/homebrew/lib` or `/usr/local/lib`, or set
    `CINEMA_LIBMPV_PATH` to the full path of `libmpv.2.dylib`.
 
+**Tailscale on macOS:** install the standalone Tailscale app from <https://tailscale.com/download/mac> (sign in from
+the menu bar), or via Homebrew:
+
+```bash
+brew install tailscale
+sudo --preserve-env=HOME brew services start tailscale   # root service for tailscaled
+sudo tailscale up                                         # sign in through the link
+```
+
+The app looks for the CLI in `PATH` and in `/opt/homebrew/bin`, `/usr/local/bin` and
+`/Applications/Tailscale.app/Contents/MacOS/` (Finder launches do not inherit the shell `PATH`). Automatic in-app
+Tailscale install/login is Linux-only; on macOS use the app or CLI.
+
 ### Tailscale (for remote watch-together)
 
 The watch-together network layer only uses the installed Tailscale CLI in read-only mode (`status --json`, `ip -4`,

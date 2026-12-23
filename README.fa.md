@@ -80,6 +80,19 @@ brew install mpv                 # کتابخانهٔ libmpv (.dylib) را بر�
 3. برنامه را اجرا کنید؛ libmpv را در `/opt/homebrew/lib` یا `/usr/local/lib` پیدا می‌کند، یا `CINEMA_LIBMPV_PATH` را
    روی مسیر کامل `libmpv.2.dylib` بگذارید.
 
+**Tailscale روی مک:** اپ رسمی Tailscale را از <https://tailscale.com/download/mac> نصب کنید (ورود از منوی بالای صفحه)،
+یا با Homebrew:
+
+```bash
+brew install tailscale
+sudo --preserve-env=HOME brew services start tailscale   # سرویس root برای tailscaled
+sudo tailscale up                                         # ورود از طریق لینک
+```
+
+برنامه CLI را در `PATH` و همچنین در `/opt/homebrew/bin`، `/usr/local/bin` و
+`/Applications/Tailscale.app/Contents/MacOS/` می‌گردد (اپ‌های اجراشده از Finder `PATH` شل را ندارند).
+نصب/ورود خودکار Tailscale از داخل برنامه فقط روی لینوکس است؛ روی مک از خود اپ یا CLI استفاده کنید.
+
 ### Tailscale (برای هم‌تماشا از راه دور)
 
 لایهٔ شبکهٔ هم‌تماشا فقط از CLI نصب‌شدهٔ Tailscale به‌صورت read-only استفاده می‌کند (`status --json`، `ip -4`، `ping`، `netcheck`)؛ نه رمزی ذخیره می‌کند و نه تنظیمات tailnet را تغییر می‌دهد. اگر Tailscale نصب یا متصل نباشد، حالت «خودکار» به‌طور خودکار به شبکهٔ محلی/loopback برمی‌گردد.
