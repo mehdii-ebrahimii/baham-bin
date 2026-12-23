@@ -107,9 +107,51 @@ pub struct TailscaleCli {
     pub timeout: Duration,
 }
 
+/// Well-known install locations checked when `tailscale` is not found on PATH. GUI apps on
+/// macOS do not inherit the shell PATH, so a Homebrew install (`/opt/homebrew/bin`, `/usr/local/bin`)
+/// or the standalone app bundle would otherwise look "not installed".
+fn fallback_binary_paths() -> &'static [&'static str] {
+    if cfg!(target_os = "macos") {
+        &[
+            "/opt/homebrew/bin/tailscale",
+            "/usr/local/bin/tailscale",
+            "/Applications/Tailscale.app/Contents/MacOS/Tailscale",
+            "/Applications/Tailscale.app/Contents/MacOS/tailscale",
+        ]
+    } else if cfg!(target_os = "windows") {
+        &[
+            "C:\\Program Files\\Tailscale\\tailscale.exe",
+            "C:\\Program Files (x86)\\Tailscale\\tailscale.exe",
+        ]
+    } else {
+        &["/usr/bin/tailscale", "/usr/local/bin/tailscale", "/snap/bin/tailscale", "/usr/sbin/tailscale"]
+    }
+}
+
+fn resolve_binary() -> String {
+    if let Ok(p) = std::env::var("CINEMA_TAILSCALE_BIN") {
+        if !p.trim().is_empty() {
+            return p;
+        }
+    }
+    if let Some(path) = std::env::var_os("PATH") {
+        for dir in std::env::split_paths(&path) {
+            if dir.join("tailscale").is_file() || dir.join("tailscale.exe").is_file() {
+                return "tailscale".to_string();
+            }
+        }
+    }
+    for cand in fallback_binary_paths() {
+        if std::path::Path::new(cand).is_file() {
+            return (*cand).to_string();
+        }
+    }
+    "tailscale".to_string()
+}
+
 impl TailscaleCli {
     pub fn new() -> Self {
-        let binary = std::env::var("CINEMA_TAILSCALE_BIN").ok().filter(|s| !s.trim().is_empty()).unwrap_or_else(|| "tailscale".to_string());
+        let binary = resolve_binary();
         Self { binary, timeout: Duration::from_millis(DEFAULT_CLI_TIMEOUT_MS) }
     }
 
